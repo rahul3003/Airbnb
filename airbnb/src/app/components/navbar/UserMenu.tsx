@@ -1,15 +1,15 @@
 'use client';
 import { AiOutlineMenu } from 'react-icons/ai'
 import Avatar from '../Avatar';
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import MenuItem from './MenuItem';
 
 const UserMenu = () => {
     const [isOpen, setIsOpen] = useState(false)
 
-    const toggleOpen = () => {
-        setIsOpen(!isOpen)
-    }
+    const toggleOpen = useCallback(() => {
+        setIsOpen((value) => !value)
+    }, [])
 
     return (
         <div className="relative">
@@ -20,7 +20,7 @@ const UserMenu = () => {
                     Airbnb your home
                 </div>
                 <div
-                    onClick={() => toggleOpen()}
+                    onClick={toggleOpen}
                     className="p-4 md:py-1 md:px-2 border-[1px] border-x-neutral-200
                      flex flex-row items-center gap-3 rounded-full cursor-pointer hover:shadow-md transition"
                 >
